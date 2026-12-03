@@ -1,0 +1,5 @@
+FROM alpine:3.20
+ENV SERVICE_API_TOKEN=super_sensitive_placeholder_val
+USER 65532:65532
+HEALTHCHECK CMD ["/bin/true"]
+CMD ["/bin/sh"]

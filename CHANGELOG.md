@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add `dockerfile-hardening` (`dockharden`) library, CLI (`audit`, `rewrite`, `rules`), rules `SK047-R01` through `SK047-R09`, and Lite/Pro agent skills.
 - Initial project structure from the factory utility template.
