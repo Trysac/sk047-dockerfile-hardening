@@ -1,42 +1,37 @@
 # dockerfile-hardening
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk047-dockerfile-hardening/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk047-dockerfile-hardening/actions/workflows/ci.yml)
-
-Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, minimal base, non-root user, pinned versions, layer cache order. Rewrites with explanations. File-only
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, minimal base, non-root user, pinned versions, layer cache order. Rewrites with explanations. File-only.
 
 ## Install
 
 ```sh
-cargo add trysac-dockerfile-hardening --git https://github.com/Trysac/sk047-dockerfile-hardening
+cargo install --path .
 ```
-
-Requires Rust 1.88 or newer. No dependencies outside the standard library.
 
 ## Usage
 
+Audit and rewrite a `Dockerfile` from Rust or the CLI:
+
 ```rust
-use dockerfile_hardening::{Error, normalize};
+use dockerfile_hardening::{AuditOptions, Language, audit_str};
 
-// normalize trims surrounding whitespace and lower-cases the text.
-assert_eq!(normalize("  Hello World ").as_deref(), Ok("hello world"));
-
-// Blank input is rejected explicitly instead of returning an empty string.
-assert_eq!(dockerfile_hardening::normalize("   "), Err(Error::Blank));
+let dockerfile = "FROM golang:latest\nCOPY . .\nRUN go build -o /app/srv .\nCMD [\"/app/srv\"]\n";
+let options = AuditOptions::new(Language::Go, true);
+let report = audit_str(dockerfile, "Dockerfile", &options).unwrap();
+assert!(!report.findings.is_empty());
+assert!(report.suggested_dockerfile.contains("USER 65532:65532"));
 ```
 
-## Documentation
+## Exit codes
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+| Code | Meaning |
+| --- | --- |
+| `0` | No findings were detected (`audit`), or `rewrite` / `rules` completed. |
+| `1` | One or more hardening findings were detected. |
+| `2` | Usage error, invalid flag, unreadable file, or empty `Dockerfile`. |
 
-## License
+## Why not Hadolint?
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+Hadolint performs generic Dockerfile linting. `dockerfile-hardening` specializes in language-aware multi-stage build generation, cache optimization, and hardened runtime base selection (Distroless, Alpine, Chiseled) specific to application runtimes.
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the threat model.
