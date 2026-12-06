@@ -1,6 +1,8 @@
 ---
 name: dockerfile-hardening
 description: "Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, minimal base, non-root user, pinned versions, layer cache order. Rewrites with explanations. File-only."
+metadata:
+  version: "1.0.0"
 ---
 
 # Dockerfile Hardening (Lite)
@@ -14,6 +16,14 @@ Audit and harden `Dockerfile` definitions for Go, Rust, JVM, and .NET projects u
 - "This container runs as root, fix it."
 - "Optimize the Docker layer cache order."
 - Auditing a `Dockerfile` in a Go, Rust, Java/Kotlin, or .NET repository.
+
+## When NOT to use
+
+- Scanning built images for CVEs: use an image scanner such as Trivy or Grype.
+- Kubernetes securityContext and resources: use k8s-manifest-review.
+- Stacks other than Go, Rust, JVM and .NET: the base image and stage advice targets those.
+- Sandboxing an agent: use agent-sandbox-policy to pick the isolation level.
+- CI build pipeline speed: use gitlab-azure-pipelines-optimizer.
 
 ## Agent Workflow
 
