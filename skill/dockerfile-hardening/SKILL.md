@@ -1,6 +1,6 @@
 ---
 name: dockerfile-hardening
-description: "Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, minimal base, non-root user, pinned versions, layer cache order. Rewrites with explanations. File-only."
+description: "Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, minimal base, non-root user, pinned versions, layer cache order. File-only. Use when writing or reviewing a Dockerfile."
 metadata:
   version: "1.0.0"
 ---
@@ -28,7 +28,7 @@ Audit and harden `Dockerfile` definitions for Go, Rust, JVM, and .NET projects u
 ## Agent Workflow
 
 1. Detect the project language from repository manifests (`go.mod`, `Cargo.toml`, `pom.xml`/`build.gradle`, `*.csproj`).
-2. Run the POSIX audit script `sh skill/dockerfile-hardening/scripts/audit.sh <Dockerfile>` (or `dockharden audit <Dockerfile>` when the CLI is installed).
+2. Run the POSIX audit script `sh scripts/audit.sh <Dockerfile>` (or `dockharden audit <Dockerfile>` when the CLI is installed).
 3. Review each `SK047-R01` through `SK047-R05` finding with the user.
 4. Rewrite the `Dockerfile` into a builder stage and a minimal runtime stage using `references/checklist.md`.
 5. Compare layer order before and after to verify manifests are copied and dependencies fetched before `COPY . .`.
@@ -38,7 +38,7 @@ Audit and harden `Dockerfile` definitions for Go, Rust, JVM, and .NET projects u
 ## Running the Lite Script Without Compiling
 
 ```sh
-sh skill/dockerfile-hardening/scripts/audit.sh Dockerfile
+sh scripts/audit.sh Dockerfile
 ```
 
 - Prints findings as `file:line: RULE message`.

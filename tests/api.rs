@@ -366,7 +366,7 @@ fn cli_subcommands_and_error_paths_work() {
 fn lite_skill_frontmatter_and_posix_script_work_without_cli() {
     let skill_md =
         fs::read_to_string("skill/dockerfile-hardening/SKILL.md").expect("read SKILL.md");
-    let expected_desc = "description: \"Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, minimal base, non-root user, pinned versions, layer cache order. Rewrites with explanations. File-only.\"";
+    let expected_desc = "description: \"Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, minimal base, non-root user, pinned versions, layer cache order. File-only. Use when writing or reviewing a Dockerfile.\"";
     assert!(skill_md.contains("name: dockerfile-hardening"));
     assert!(skill_md.contains(expected_desc));
 

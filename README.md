@@ -8,6 +8,18 @@ Harden and slim Dockerfiles for Go, Rust, JVM and .NET: multi-stage builds, mini
 cargo install --path .
 ```
 
+## Use it in an agent
+
+The skill is the folder `skill/dockerfile-hardening/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk047-dockerfile-hardening.git
+mkdir -p ~/.claude/skills
+cp -r sk047-dockerfile-hardening/skill/dockerfile-hardening ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Harden this Dockerfile.") or call it by name: `/dockerfile-hardening`.
+
 ## Usage
 
 Audit and rewrite a `Dockerfile` from Rust or the CLI:
